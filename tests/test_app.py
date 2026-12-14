@@ -76,3 +76,36 @@ def test_delete_assignment(client):
     assignment_id = get_rows()[0]["id"]
     client.post(f"/delete/{assignment_id}")
     assert len(get_rows()) == 0
+
+def test_edit_assignment(client):
+    add_sample(client)
+    assignment_id = get_rows()[0]["id"]
+    client.post(
+        f"/edit/{assignment_id}",
+        data={
+            "title": "Final Essay",
+            "class_name": "History",
+            "due_date": "2026-12-22",
+            "estimated_hours": "5",
+        },
+    )
+    row = get_rows()[0]
+    assert row["title"] == "Final Essay"
+    assert row["class_name"] == "History"
+    assert row["estimated_hours"] == 5
+
+
+def test_edit_rejects_empty_title(client):
+    add_sample(client)
+    assignment_id = get_rows()[0]["id"]
+    response = client.post(
+        f"/edit/{assignment_id}",
+        data={"title": "", "class_name": "English", "due_date": "2026-12-20"},
+    )
+    assert response.status_code == 400
+    assert get_rows()[0]["title"] == "Essay"
+
+
+def test_edit_missing_assignment_returns_404(client):
+    response = client.get("/edit/9999")
+    assert response.status_code == 404
