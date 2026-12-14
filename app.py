@@ -1,6 +1,6 @@
 import os
 import sqlite3
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, abort
 
 app = Flask(__name__)
 DB_PATH = os.environ.get("DB_PATH", "assignments.db")
@@ -81,6 +81,45 @@ def delete(assignment_id):
     conn.close()
     return redirect(url_for("index"))
 
+# AI-generated: edit route drafted with Claude
+@app.route("/edit/<int:assignment_id>", methods=["GET", "POST"])
+def edit(assignment_id):
+    conn = get_db()
+    assignment = conn.execute(
+        "SELECT * FROM assignments WHERE id = ?", (assignment_id,)
+    ).fetchone()
+    if assignment is None:
+        conn.close()
+        abort(404)
+
+    if request.method == "POST":
+        title = request.form.get("title", "").strip()
+        class_name = request.form.get("class_name", "").strip()
+        due_date = request.form.get("due_date", "").strip()
+        try:
+            hours = float(request.form.get("estimated_hours") or 0)
+        except ValueError:
+            hours = 0
+        if not (title and class_name and due_date):
+            conn.close()
+            return (
+                render_template(
+                    "edit.html",
+                    assignment=assignment,
+                    error="Title, class, and due date are required.",
+                ),
+                400,
+            )
+        conn.execute(
+            "UPDATE assignments SET title = ?, class_name = ?, due_date = ?, estimated_hours = ? WHERE id = ?",
+            (title, class_name, due_date, hours, assignment_id),
+        )
+        conn.commit()
+        conn.close()
+        return redirect(url_for("index"))
+
+    conn.close()
+    return render_template("edit.html", assignment=assignment, error=None)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8080)))

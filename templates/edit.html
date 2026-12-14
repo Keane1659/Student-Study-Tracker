@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Assignment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Edit Assignment</h1>
+
+  {% if error %}
+  <p style="color: #b00020;">{{ error }}</p>
+  {% endif %}
+
+  <form class="add" action="/edit/{{ assignment['id'] }}" method="post">
+    <input name="title" value="{{ assignment['title'] }}" required>
+    <input name="class_name" value="{{ assignment['class_name'] }}" required>
+    <input name="due_date" type="date" value="{{ assignment['due_date'] }}" required>
+    <input name="estimated_hours" type="number" step="0.5" min="0" value="{{ assignment['estimated_hours'] }}">
+    <button type="submit">Save</button>
+    <a href="/">Cancel</a>
+  </form>
+</body>
+</html>
