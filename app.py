@@ -1,5 +1,6 @@
 import os
 import sqlite3
+from datetime import date, timedelta
 from flask import Flask, render_template, request, redirect, url_for, abort
 
 app = Flask(__name__)
@@ -31,6 +32,39 @@ def init_db():
 init_db()
 
 
+# AI-generated: dashboard stats drafted with Claude
+def build_dashboard(rows):
+    today = date.today()
+    soon_cutoff = today + timedelta(days=2)
+    assignments = []
+    done = 0
+    hours_left = 0.0
+    for row in rows:
+        item = dict(row)
+        item["status"] = ""
+        if item["completed"]:
+            done += 1
+        else:
+            hours_left += item["estimated_hours"] or 0
+            try:
+                due = date.fromisoformat(item["due_date"])
+            except ValueError:
+                due = None
+            if due is not None and due < today:
+                item["status"] = "overdue"
+            elif due is not None and due <= soon_cutoff:
+                item["status"] = "soon"
+        assignments.append(item)
+    total = len(assignments)
+    stats = {
+        "total": total,
+        "done": done,
+        "percent": round(done / total * 100) if total else 0,
+        "hours_left": hours_left,
+    }
+    return assignments, stats
+
+
 @app.route("/")
 def index():
     conn = get_db()
@@ -38,8 +72,8 @@ def index():
         "SELECT * FROM assignments ORDER BY completed, due_date"
     ).fetchall()
     conn.close()
-    return render_template("index.html", assignments=rows)
-
+    assignments, stats = build_dashboard(rows)
+    return render_template("index.html", assignments=assignments, stats=stats)
 
 @app.route("/add", methods=["POST"])
 def add():

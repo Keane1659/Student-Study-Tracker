@@ -8,7 +8,11 @@
 </head>
 <body>
   <h1>Student Study Tracker</h1>
-
+  <section class="dashboard">
+    <p><strong>{{ stats.done }}</strong> of <strong>{{ stats.total }}</strong> assignments complete ({{ stats.percent }}%)</p>
+    <div class="progress"><div class="progress-bar" style="width: {{ stats.percent }}%"></div></div>
+    <p>{{ '%.1f'|format(stats.hours_left) }} hours of work remaining</p>
+  </section>
   <form class="add" action="/add" method="post">
     <input name="title" placeholder="Assignment title" required>
     <input name="class_name" placeholder="Class" required>
@@ -20,8 +24,11 @@
   <table>
     <tr><th>Assignment</th><th>Class</th><th>Due</th><th>Hours</th><th></th></tr>
     {% for a in assignments %}
-    <tr class="{{ 'done' if a['completed'] else '' }}">
-      <td>{{ a['title'] }}</td>
+      <tr class="{{ 'done' if a['completed'] else a['status'] }}">
+      <td>{{ a['title'] }}
+        {% if a['status'] == 'overdue' %}<span class="badge overdue">Overdue</span>{% endif %}
+        {% if a['status'] == 'soon' %}<span class="badge soon">Due soon</span>{% endif %}
+      </td>
       <td>{{ a['class_name'] }}</td>
       <td>{{ a['due_date'] }}</td>
       <td>{{ a['estimated_hours'] }}</td>
