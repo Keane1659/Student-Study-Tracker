@@ -227,3 +227,104 @@ td[colspan] {
     min-width: 11rem;
   }
 }
+
+.dashboard { margin-bottom: 1.5rem; }
+.progress { background: #e5e7eb; border-radius: 8px; height: 14px; overflow: hidden; }
+.progress-bar { background: #2563eb; height: 100%; }
+.badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; margin-left: 6px; color: #fff; }
+.badge.overdue { background: #b00020; }
+.badge.soon { background: #d97706; }
+tr.overdue td { background: #fdecea; }
+tr.soon td { background: #fff4e0; }
+
+/* AI-generated with Claude: UI polish layered on the Copilot stylesheet */
+html { background: #eef2f7; }
+
+body {
+  background: #ffffff;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem 2.25rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  color: #1f2937;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.9rem;
+  color: #1d4ed8;
+}
+
+.dashboard {
+  background: #f3f6fd;
+  border: 1px solid #dbe5fb;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.dashboard p { margin: 0.4rem 0; }
+.progress { height: 16px; background: #dbe5fb; border-radius: 999px; }
+.progress-bar { background: linear-gradient(90deg, #2563eb, #4f8cff); border-radius: 999px; }
+
+form.add {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1rem;
+}
+form.add input {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+form.add input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+button {
+  padding: 0.45rem 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+button:hover { background: #1d4ed8; }
+
+td form button[type="submit"] { background: #e5e7eb; color: #1f2937; }
+td form button[type="submit"]:hover { background: #d1d5db; }
+td form[action^="/delete"] button { background: #fee2e2; color: #b91c1c; }
+td form[action^="/delete"] button:hover { background: #fecaca; }
+
+td a {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  margin-right: 0.25rem;
+  border-radius: 8px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: 600;
+}
+td a:hover { background: #bfdbfe; }
+
+table { border-radius: 12px; overflow: hidden; }
+th {
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+tr:hover td { background: #f9fafb; }
+
+@media (max-width: 640px) {
+  body { margin: 0; border-radius: 0; padding: 1.25rem; }
+  table { display: block; overflow-x: auto; }
+}
