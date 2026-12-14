@@ -109,3 +109,33 @@ def test_edit_rejects_empty_title(client):
 def test_edit_missing_assignment_returns_404(client):
     response = client.get("/edit/9999")
     assert response.status_code == 404
+
+def test_dashboard_progress_percent(client):
+    add_sample(client, title="One")
+    add_sample(client, title="Two")
+    first_id = get_rows()[0]["id"]
+    client.post(f"/toggle/{first_id}")
+    response = client.get("/")
+    assert b"(50%)" in response.data
+
+
+def test_dashboard_hours_remaining(client):
+    add_sample(client, title="One", hours="3")
+    add_sample(client, title="Two", hours="2")
+    response = client.get("/")
+    assert b"5.0 hours of work remaining" in response.data
+
+
+def test_overdue_assignment_is_flagged(client):
+    add_sample(client, due="2000-01-01")
+    response = client.get("/")
+    assert b'class="badge overdue"' in response.data
+
+
+def test_due_soon_assignment_is_flagged(client):
+    from datetime import date, timedelta
+
+    tomorrow = (date.today() + timedelta(days=1)).isoformat()
+    add_sample(client, due=tomorrow)
+    response = client.get("/")
+    assert b'class="badge soon"' in response.data
