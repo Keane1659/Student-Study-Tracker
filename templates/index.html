@@ -26,6 +26,7 @@
       <td>{{ a['due_date'] }}</td>
       <td>{{ a['estimated_hours'] }}</td>
       <td>
+        <a href="/edit/{{ a['id'] }}">Edit</a>
         <form action="/toggle/{{ a['id'] }}" method="post" style="display:inline">
           <button type="submit">{{ 'Undo' if a['completed'] else 'Complete' }}</button>
         </form>
